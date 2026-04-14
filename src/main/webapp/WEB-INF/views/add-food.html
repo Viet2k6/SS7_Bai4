@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Thêm món ăn mới</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .error { color: red; }
+        .success { color: green; }
+        form div { margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+<h1>Thêm món ăn mới</h1>
+
+<div th:if="${error}" class="error" th:text="${error}"></div>
+<div th:if="${message}" class="success" th:text="${message}"></div>
+
+<form action="/merchant/food/add" method="post" enctype="multipart/form-data">
+    <div>
+        <label>Tên món:</label><br>
+        <input type="text" name="name" required>
+    </div>
+    <div>
+        <label>Danh mục:</label><br>
+        <select name="category">
+            <option value="Khai vị">Khai vị</option>
+            <option value="Món chính">Món chính</option>
+            <option value="Đồ uống">Đồ uống</option>
+        </select>
+    </div>
+    <div>
+        <label>Giá tiền:</label><br>
+        <input type="number" name="price" step="0.1" required>
+    </div>
+    <div>
+        <label>Hình ảnh:</label><br>
+        <input type="file" name="image" accept="image/*" required>
+    </div>
+    <button type="submit">Thêm món</button>
+</form>
+</body>
+</html>
